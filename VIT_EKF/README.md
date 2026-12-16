@@ -202,12 +202,12 @@ $$
 The standard $3 \times 4$ Camera projection $\mathbf{P}$ is applied to world point $\mathbf{x}$ as:
 
 $$
-\mathbf{Px} = \begin{bmatrix} f_x & 0.0 & p_x & f_{x}b_{x} \\ 
-                              0.0 & f_y & p_y & 0.0        \\ 
-                              0.0 & 0.0 & 1.0 & 0.0 \end{bmatrix}   \begin{bmatrix} x \\ 
-                                                                                    y \\ 
-                                                                                    z \\ 
-                                                                                     1.0 \end{bmatrix}
+\mathbf{Px} = \begin{bmatrix} f_x & 0.0 & p_x & -f_{x}b_{x} \\ 
+                              0.0 & f_y & p_y &  0.0        \\ 
+                              0.0 & 0.0 & 1.0 &  0.0 \end{bmatrix}   \begin{bmatrix} x \\ 
+                                                                                     y \\ 
+                                                                                     z \\ 
+                                                                                   1.0 \end{bmatrix}
 $$
 
 where the baseline $b_x$ is $0.0$ for Left-Cam, and $0.54$ for Right-Cam.
@@ -215,7 +215,7 @@ The homogeneous coordinate is normalized and removed by dividing the result by $
 
 $$
 h(\mathbf{x}) = \frac{\mathbf{P}}{z}\mathbf{x} =
-                \begin{bmatrix} \frac{f_x}{z} &           0.0 & \frac{c_x}{z} & \frac{f_{x}b_{x}}{z} \\ 
+                \begin{bmatrix} \frac{f_x}{z} &           0.0 & \frac{c_x}{z} & -\frac{f_{x}b_{x}}{z} \\ 
                                          0.0  & \frac{f_y}{z} & \frac{c_y}{z} &       0.0        \end{bmatrix}  
                 \begin{bmatrix} x \\
                                 y \\
@@ -231,7 +231,7 @@ $$
 The normalization makes $h(\mathbf{x})$ a **non-linear model**, and hence it must be linearized into a Jacobian for usage in the Measurement-Correction step.
 
 $$
-    \boxed{\mathbf{H} = \begin{bmatrix} \frac{f_x}{z} &        0.0    & -\frac{f_x \cdot X}{z^2} -\frac{f_{x}b_{x}}{z^2} \\ 
+    \boxed{\mathbf{H} = \begin{bmatrix} \frac{f_x}{z} &        0.0    & -\frac{f_x \cdot X}{z^2} +\frac{f_{x}b_{x}}{z^2} \\ 
                                                   0.0 & \frac{f_y}{z} & -\frac{f_y \cdot Y}{z^2}                           \end{bmatrix}}
 $$
 
