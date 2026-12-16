@@ -187,15 +187,15 @@ i.e. noise in camera yaw\pitch adds uncertainty horizontally\vertically and incr
 Each camera observes $2 \times 1$ feature (origin is the upper left corner of the image):
 
 $$
-z_{cam} = \begin{bmatrix} x_{row}  \\ 
-                          y_{col} \end{bmatrix}   
+\mathbf{z}_{cam} = \begin{bmatrix} x_{row}  \\ 
+                                   y_{col} \end{bmatrix}   
 $$
 
 The EKF measurement vector is $4 \times 1$
 
 $$
-z  = \begin{bmatrix} z_{Left}  \\ 
-                     z_{Right} \end{bmatrix}   
+\mathbf{z}  = \begin{bmatrix} \mathbf{z}_{Left}  \\ 
+                              \mathbf{z}_{Right} \end{bmatrix}   
 $$
 
 ### 3.1 Compute Jacobian of Projection Model $H$
@@ -246,7 +246,7 @@ This "Projection Jacobian" is the **key** to the Measurement Correction, as show
 ### 3.2 Measurement Correction of Prediction
 Given:
 
-**Tracked Feature** $z$
+**Tracked Feature** $\mathbf{z}$
 
 **Kalman Gain** $K = \Sigma_\text{pred}H^T (H\Sigma_\text{pred}H^T + R)^{-1}$,
 
