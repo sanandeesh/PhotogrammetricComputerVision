@@ -274,9 +274,9 @@ i.e. Cameras isolate objects in _angle_, but not in _range_.
 The VIT-EKF runs successfully.
 The performance of the VIT-EKF is evaluated according to the Pre and Post Measurement-Correction "Reprojection Error". i.e.
 
-$\epsilon_\text{predicted} = z - h(\mu_\text{predicted})$
+$\epsilon_\text{predicted} = \lVert \mathbf{z} - h(\mu_\text{predicted}) \rVert $
 
-$\epsilon_\text{corrected} = z - h(\mu_\text{corrected})$
+$\epsilon_\text{corrected} = \lVert \mathbf{z} - h(\mu_\text{corrected}) \rVert $
 
 The **Innovation** or **Pre-Fit Residual** $\epsilon_\text{pred}$ *drives* the predicted state towards the measurement corrected state via the **Kalman Gain**
 
