@@ -198,6 +198,34 @@ $$
                               \mathbf{z}_{Right} \end{bmatrix}   
 $$
 
+The $4 \times 4$ Measurement Covariance $\mathbf{R}$ can be defined by assuming either
+
+**Independent Camera Measurements**
+
+$$
+\mathbf{R} =  \begin{bmatrix} \sigma_{LK}^2 & 0.0           & 0.0           &  0.0  \\ 
+                              0.0           & \sigma_{LK}^2 & 0.0           &  0.0  \\ 
+                              0.0           & 0.0           & \sigma_{LK}^2 &  0.0  \\                               
+                              0.0           & 0.0           & 0.0           &  \sigma_{LK}^2 \end{bmatrix}   
+$$
+
+or **Correlated Camera Measurements**
+
+$$
+\mathbf{R} =  \begin{bmatrix} \sigma_{LK}^2 & 0.0           & \sigma_{LK}^2                &  0.0  \\ 
+                              0.0           & \sigma_{LK}^2 & 0.0                          &  \sigma_{LK}^2  \\ 
+                              \sigma_{LK}^2 & 0.0           & \sigma_{LK}^2 + \sigma_{h}^2 &  0.0  \\                               
+                              0.0           & \sigma_{LK}^2 & 0.0                          &  \sigma_{LK}^2 + \sigma_{v}^2 \end{bmatrix}   
+$$
+
+where variances correspond to:
+- $\sigma_{LK}^2$ Lukas-Kanade Tracker applied to the Left Camera. 
+- $\sigma_{h}^2$ Horizontal search for the Right Camera feature.
+- $\sigma_{v}^2$ Vertical offset of the Right Camera feature (due to alignment error).
+
+
+
+
 ### 3.1 Compute Jacobian of Projection Model $H$
 The standard $3 \times 4$ Camera projection $\mathbf{P}$ is applied to world point $\mathbf{x}$ as:
 
