@@ -187,8 +187,8 @@ i.e. noise in camera yaw\pitch adds uncertainty horizontally\vertically and incr
 Each camera observes $2 \times 1$ feature (origin is the upper left corner of the image):
 
 $$
-\mathbf{z}_{cam} = \begin{bmatrix} x_{row}  \\ 
-                                   y_{col} \end{bmatrix}   
+\mathbf{z}_{cam} = \begin{bmatrix} x_{col}  \\ 
+                                   y_{row} \end{bmatrix}   
 $$
 
 The EKF measurement vector is $4 \times 1$
